@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>System Access</title>
+
+<style>
+body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    text-align: center;
+    margin-top: 100px;
+}
+
+#msg {
+    font-size: 26px;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% {opacity: 1;}
+    50% {opacity: 0;}
+    100% {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="msg">Initializing system<span class="blink">...</span></div>
+
+<audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+<script>
+let msg = document.getElementById("msg");
+let beep = document.getElementById("beep");
+
+function playBeep() {
+    beep.currentTime = 0;
+    beep.play();
+}
+
+setTimeout(() => {
+    msg.innerHTML = "🔍 Scanning device...";
+    playBeep();
+}, 2000);
+
+setTimeout(() => {
+    msg.innerHTML = "📂 Accessing files...";
+    playBeep();
+}, 4000);
+
+setTimeout(() => {
+    msg.innerHTML = "📡 Connecting to server...";
+    playBeep();
+}, 6000);
+
+setTimeout(() => {
+    msg.innerHTML = "⚠️ Unauthorized access detected!";
+    playBeep();
+}, 8000);
+
+setTimeout(() => {
+    msg.innerHTML = "😈 تم التحكم في الجهاز...";
+    playBeep();
+}, 10000);
+
+setTimeout(() => {
+    msg.innerHTML = "😈 كل حاجه في تلفونك معايا<br><br>😈 المخترق انا حوده السعداوي هههه<br>— ";
+    document.body.style.color = "white";
+}, 13000);
+</script>
+
+</body>
+
+</html>
